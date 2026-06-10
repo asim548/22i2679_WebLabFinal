@@ -1,0 +1,10 @@
+node_modules/
+1/node_modules/
+1/dist/
+2/node_modules/
+2/.env
+.env
+.env.local
+.jetro/
+.DS_Store
+*.log

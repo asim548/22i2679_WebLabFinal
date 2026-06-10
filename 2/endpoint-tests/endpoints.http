@@ -1,0 +1,173 @@
+### Q2 Library Management System - API Tests
+### Server: http://localhost:5000
+
+@baseUrl = http://localhost:5000
+@adminToken = paste_admin_token_here
+@librarianToken = paste_librarian_token_here
+@memberToken = paste_member_token_here
+@bookId = paste_book_id_here
+@borrowId = paste_borrow_id_here
+@memberId = paste_member_id_here
+
+### 1. POST - Admin Login
+# @name adminLogin
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@library.com",
+  "password": "Admin@1234"
+}
+
+###
+
+### 2. POST - Librarian Login
+# @name librarianLogin
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "librarian@library.com",
+  "password": "Lib@1234"
+}
+
+###
+
+### 3. POST - Member Register
+# @name memberRegister
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Asim Shehzad",
+  "email": "asim@library.com",
+  "password": "Member@1234",
+  "phone": "03001234567",
+  "address": "Lahore, Pakistan"
+}
+
+###
+
+### 4. POST - Member Login
+# @name memberLogin
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "asim@library.com",
+  "password": "Member@1234"
+}
+
+###
+
+### 5. GET - Own Profile
+GET {{baseUrl}}/api/auth/profile
+Authorization: Bearer {{memberToken}}
+
+###
+
+### 6. PATCH - Update Profile
+PATCH {{baseUrl}}/api/auth/profile
+Authorization: Bearer {{memberToken}}
+Content-Type: application/json
+
+{
+  "name": "Asim Shehzad",
+  "phone": "03009998877",
+  "address": "Islamabad, Pakistan"
+}
+
+###
+
+### 7. GET - Search / List Books
+GET {{baseUrl}}/api/books?q=clean
+Authorization: Bearer {{memberToken}}
+
+###
+
+### 8. POST - Borrow Book (Member)
+POST {{baseUrl}}/api/borrow
+Authorization: Bearer {{memberToken}}
+Content-Type: application/json
+
+{
+  "bookId": "{{bookId}}"
+}
+
+###
+
+### 9. GET - Borrow History
+GET {{baseUrl}}/api/borrow
+Authorization: Bearer {{memberToken}}
+
+###
+
+### 10. PATCH - Renew Borrow (Member)
+PATCH {{baseUrl}}/api/borrow/{{borrowId}}/renew
+Authorization: Bearer {{memberToken}}
+
+###
+
+### 11. PATCH - Return Book (Member/Librarian)
+PATCH {{baseUrl}}/api/borrow/{{borrowId}}/return
+Authorization: Bearer {{memberToken}}
+
+###
+
+### 12. POST - Add Book (Librarian)
+POST {{baseUrl}}/api/catalog
+Authorization: Bearer {{librarianToken}}
+Content-Type: application/json
+
+{
+  "title": "Design Patterns",
+  "author": "Gang of Four",
+  "isbn": "978-0201633610",
+  "category": "Programming",
+  "copies": 3,
+  "publishedYear": 1994,
+  "description": "Elements of reusable object-oriented software"
+}
+
+###
+
+### 13. PATCH - Update Book (Librarian)
+PATCH {{baseUrl}}/api/catalog/{{bookId}}
+Authorization: Bearer {{librarianToken}}
+Content-Type: application/json
+
+{
+  "copies": 6,
+  "description": "Updated book details"
+}
+
+###
+
+### 14. GET - Overdue Borrowings (Librarian)
+GET {{baseUrl}}/api/borrow/overdue
+Authorization: Bearer {{librarianToken}}
+
+###
+
+### 15. GET - All Members (Librarian)
+GET {{baseUrl}}/api/members
+Authorization: Bearer {{librarianToken}}
+
+###
+
+### 16. DELETE - Delete Book (Admin)
+DELETE {{baseUrl}}/api/catalog/{{bookId}}
+Authorization: Bearer {{adminToken}}
+
+###
+
+### 17. PATCH - Suspend / Activate Member (Admin)
+PATCH {{baseUrl}}/api/members/{{memberId}}/status
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "status": "suspended"
+}
+
+###

@@ -1,0 +1,47 @@
+### Question 1 - DummyJSON API Endpoint Tests
+### Use with VS Code REST Client extension or similar HTTP client
+
+@baseUrl = https://dummyjson.com
+
+### 1. GET - Initial Orders/Products (limit 7)
+GET {{baseUrl}}/products?limit=7
+Accept: application/json
+
+###
+
+### 2. GET - Search Products
+GET {{baseUrl}}/products/search?q=phone
+Accept: application/json
+
+###
+
+### 3. POST - Add Product
+POST {{baseUrl}}/products/add
+Content-Type: application/json
+
+{
+  "title": "WebLab Test Product",
+  "category": "electronics",
+  "price": 99,
+  "stock": 10
+}
+
+###
+
+### 4. PUT - Update Product (id: 1)
+PUT {{baseUrl}}/products/1
+Content-Type: application/json
+
+{
+  "title": "iPhone 9 Updated",
+  "price": 599,
+  "stock": 99
+}
+
+###
+
+### 5. DELETE - Delete Product (id: 1)
+DELETE {{baseUrl}}/products/1
+Accept: application/json
+
+###

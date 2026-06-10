@@ -1,0 +1,25 @@
+{
+  "products": [
+    {
+      "id": 101,
+      "title": "Apple AirPods Max Silver",
+      "category": "mobile-accessories",
+      "price": 549.99,
+      "stock": 59,
+      "brand": "Apple",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp"
+    },
+    {
+      "id": 102,
+      "title": "Apple AirPods Pro 2nd Gen",
+      "category": "mobile-accessories",
+      "price": 249.99,
+      "stock": 74,
+      "brand": "Apple",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-pro-2nd-gen/thumbnail.webp"
+    }
+  ],
+  "total": 23,
+  "skip": 0,
+  "limit": 23
+}

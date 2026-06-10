@@ -1,0 +1,21 @@
+{
+  "name": "weblab-final",
+  "version": "1.0.0",
+  "description": "Web Lab Final project",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npm run dev --prefix 1",
+    "build": "npm run build --prefix 1",
+    "preview": "npm run preview --prefix 1",
+    "server": "npm start --prefix 2",
+    "seed": "npm run seed --prefix 2",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "mongoose": "^9.7.0"
+  }
+}
